@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Side Business Matcher — Side Business Facile</title>
+<meta name="description" content="Quel Side Business est fait pour vous ? Répondez à 10 questions, recevez un rapport personnalisé avec vos 3 meilleures opportunités, la stack, les étapes et les newsletters à lire."/>
+<meta property="og:title" content="Side Business Matcher — Side Business Facile"/>
+<meta property="og:description" content="10 questions. 3 minutes. Votre profil + 3 idées de Side Business taillées pour vous."/>
+<meta property="og:type" content="website"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20128%20128%22%3E%3Crect%20width=%22128%22%20height=%22128%22%20fill=%22%23FED272%22/%3E%3Cpath%20fill=%22%23000%22%20d=%22M57.66%2019.89c.05-.01.1-.02.15-.03%201.34-.13%202.62.27%203.62%201.16%201.86%201.64%202.46%205.19%203.04%207.5%201.95%207.66%202.98%2015.66%203.76%2023.51.79%207.96%201.35%2015.92%201.68%2023.91.18%204.39.22%208.78.46%2013.18%201.43-.4%202.86-1.4%203.86-2.5%203.86-4.27%203.65-12.44%202.56-17.71-.35-1.68-1.29-3.96-1.35-5.58-.05-1.21.62-2.65%201.43-3.52a5.9%205.9%200%200%201%204.29-1.94c1.39-.05%202.83.37%203.85%201.35%202.39%202.27%203.19%209.76%203.29%2013%20.2%206.71-1.07%2014.39-5.86%2019.47-2.54%202.68-5.1%204.47-8.67%205.53-1.07.32-2.16.61-3.28.64-.01%201.68-.1%203.36-.12%205.04l-.04%204.97c-.13%203.65-.39%207.32-.4%2010.97%202.17.04%204.72.6%206.71%201.46-5.79-.38-11.47-.83-17.25-.04-1.34%200-4.12.4-5.38.81-.15-.49-.4-1.12-.31-1.64.57-.53%203.92-.34%204.81-.33l-.22-27.69c-.02-1.91-.19-3.8-.19-5.71l-.11-.1.11-.05v-.31c-.5-.45-2.09-.93-2.77-1.28-1.85-.97-3.61-1.96-5.32-3.17-6.81-4.81-10.72-12.32-12.09-20.41-.75-4.47-.77-8.97-.32-13.47.17-1.77.19-3.59%201.27-5.09a5.9%205.9%200%200%201%204.74-2.3c1.53-.22%203.2.3%204.43%201.22%201%20.74%201.64%201.72%201.89%202.93.4%202.01-.2%205.04-.34%207.16-.2%202.83-.19%205.94.23%208.75.9%205.96%203.82%2011.76%208.74%2015.38.02-3.9-.32-7.84-.65-11.73-.66-7.96-1.59-15.96-3.3-23.76-.47-2.17-.94-4.33-1.57-6.45-.52-1.75-1.26-3.58-1.58-5.38-.27-1.5.22-2.82%201.09-4.03%201.46-2.03%203.7-3.33%206.13-3.73Z%22/%3E%3C/svg%3E"/>
+
+<!-- ─── PLAUSIBLE ANALYTICS (à activer après déploiement) ───
+     Remplace DOMAIN.COM par ton domaine Netlify ou custom, puis décommente :
+     <script defer data-domain="DOMAIN.COM" src="https://plausible.io/js/script.js"></script>
+-->
+
+<!-- Libs pour export PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+/* ══════════════════════════════════════════════════════════
+   BRAND : Side Business Facile
+   Neobrutalism — jaune #FED272, borders noirs 2px,
+   shadows hard -3px 3px 0 0 #000, boutons pill (rounded-full)
+   ══════════════════════════════════════════════════════════ */
+:root{
+  --bg:#FED272;          /* accent yellow (fond global) */
+  --bg-soft:#FFF7E0;     /* jaune très clair pour cards secondaires */
+  --card:#FFFFFF;        /* cards blanches */
+  --ink:#000000;         /* textes + borders */
+  --ink-soft:#525252;    /* textes secondaires */
+  --border:#000000;
+  --shadow-hard:-3px 3px 0 0 #000;
+  --shadow-lg:-6px 6px 0 0 #000;
+  --accent:#FED272;
+  --accent-2:#FFE6A8;
+  --green:#16A34A;
+  --red:#DC2626;
+  --lavender:#F3E8FF;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.5;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;}
+a{color:var(--ink);text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* Ambient décorative (cactus + étoiles) */
+.noise{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.07;
+  background-image:
+    radial-gradient(circle at 10% 20%, #000 1px, transparent 1.5px),
+    radial-gradient(circle at 80% 70%, #000 1px, transparent 1.5px),
+    radial-gradient(circle at 50% 90%, #000 1px, transparent 1.5px);
+  background-size:240px 240px, 320px 320px, 200px 200px;}
+
+/* ── LAYOUT ── */
+.wrapper{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 20px 80px;}
+
+/* ── HEADER ── */
+header{text-align:center;padding:44px 0 32px;}
+.logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;margin-bottom:28px;}
+.logo-icon{width:44px;height:44px;display:flex;align-items:center;justify-content:center;}
+.logo-icon svg{width:40px;height:40px;display:block;}
+.logo-text{font-size:17px;font-weight:800;letter-spacing:-.3px;color:var(--ink);}
+.logo-text span{color:var(--ink);}
+
+.badge{display:inline-flex;align-items:center;gap:7px;
+  background:#fff;border:2px solid var(--border);color:var(--ink);
+  font-size:11px;font-weight:800;padding:6px 14px;
+  border-radius:9999px;letter-spacing:.6px;text-transform:uppercase;margin-bottom:20px;
+  box-shadow:var(--shadow-hard);}
+.badge-dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.55;transform:scale(1.4);}}
+
+h1{font-size:clamp(32px,5.8vw,52px);font-weight:900;letter-spacing:-1.8px;line-height:1.05;margin-bottom:18px;color:var(--ink);}
+.gradient{background:#fff;padding:0 10px;border-radius:14px;display:inline-block;
+  border:2px solid var(--border);box-shadow:var(--shadow-hard);line-height:1.15;}
+.hero-sub{font-size:17px;color:var(--ink);max-width:560px;margin:0 auto 28px;line-height:1.6;}
+.hero-sub em{background:#fff;padding:0 6px;border-radius:6px;border:1.5px solid var(--border);font-style:normal;font-weight:600;}
+.hero-stats{display:flex;justify-content:center;gap:24px;margin-bottom:28px;font-size:14px;color:var(--ink);flex-wrap:wrap;}
+.hero-stats > div{font-weight:600;display:inline-flex;align-items:center;gap:6px;}
+.hero-stats span{font-weight:900;}
+
+/* ── BOUTONS NEOBRUTAL (style SBF) ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:#fff;color:var(--ink);padding:13px 28px;border-radius:9999px;
+  font-size:15px;font-weight:700;font-family:inherit;
+  border:2px solid var(--border);cursor:pointer;
+  box-shadow:var(--shadow-hard);
+  transition:transform .15s ease, box-shadow .15s ease;
+  text-decoration:none;white-space:nowrap;}
+.btn:hover{transform:translate(-3px,3px);box-shadow:0 0 0 0 #000;text-decoration:none;color:var(--ink);}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:var(--shadow-hard);}
+
+.btn-start{font-size:17px;font-weight:800;padding:16px 36px;background:#fff;border-radius:9999px;}
+.hero-footer{margin-top:18px;font-size:12px;color:var(--ink);font-weight:600;}
+
+/* ── FOOTER GLOBAL (visible partout) ── */
+.site-footer{text-align:center;margin-top:48px;padding:24px 0 8px;
+  border-top:2px dashed rgba(0,0,0,.35);font-size:13px;color:var(--ink);font-weight:600;}
+.site-footer a{font-weight:800;text-decoration:underline;color:var(--ink);}
+.site-footer a:hover{background:var(--accent-2);}
+
+/* ── PROGRESS ── */
+.progress-wrap{margin-bottom:24px;}
+.progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.progress-label{font-size:11px;color:var(--ink);font-weight:800;letter-spacing:.8px;text-transform:uppercase;}
+.progress-count{font-size:12px;color:var(--ink);font-weight:700;}
+.progress-bar{height:14px;background:#fff;border:2px solid var(--border);border-radius:9999px;overflow:hidden;
+  box-shadow:var(--shadow-hard);}
+.progress-fill{height:100%;border-right:2px solid var(--border);
+  background:var(--ink);transition:width .4s ease;}
+
+/* ── QUESTION CARD ── */
+.question-card{background:var(--card);border:2px solid var(--border);border-radius:20px;padding:32px;
+  animation:fadeUp .35s ease;box-shadow:var(--shadow-lg);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+.q-number{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--ink);margin-bottom:14px;background:var(--accent);padding:4px 10px;border-radius:9999px;
+  border:2px solid var(--border);}
+.q-text{font-size:23px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-bottom:8px;color:var(--ink);}
+.q-hint{font-size:13px;color:var(--ink-soft);margin-bottom:24px;line-height:1.55;}
+.options{display:flex;flex-direction:column;gap:12px;}
+.option{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;
+  border:2px solid var(--border);border-radius:14px;cursor:pointer;
+  background:#fff;transition:transform .12s ease, box-shadow .12s ease;
+  text-align:left;font-family:inherit;color:var(--ink);box-shadow:-2px 2px 0 0 #000;}
+.option:hover{transform:translate(-2px,2px);box-shadow:0 0 0 0 #000;}
+.option.selected{background:var(--accent);transform:translate(-2px,2px);box-shadow:0 0 0 0 #000;}
+.option-icon{font-size:22px;flex-shrink:0;margin-top:1px;}
+.option-body{flex:1;}
+.option-title{font-size:15px;font-weight:800;margin-bottom:3px;color:var(--ink);}
+.option-desc{font-size:12.5px;color:var(--ink-soft);line-height:1.5;}
+.option-check{margin-left:auto;flex-shrink:0;width:24px;height:24px;border-radius:50%;
+  border:2px solid var(--border);display:flex;align-items:center;justify-content:center;
+  background:#fff;margin-top:4px;}
+.option.selected .option-check{background:var(--ink);}
+.option.selected .option-check::after{content:"✓";font-size:12px;font-weight:900;color:#fff;}
+
+/* ── NAV BUTTONS ── */
+.nav-buttons{display:flex;gap:12px;margin-top:24px;}
+.btn-prev{flex:1;padding:13px;border-radius:9999px;border:2px solid var(--border);
+  color:var(--ink);font-size:14px;font-weight:700;cursor:pointer;background:#fff;
+  box-shadow:var(--shadow-hard);transition:transform .15s ease, box-shadow .15s ease;font-family:inherit;}
+.btn-prev:hover{transform:translate(-3px,3px);box-shadow:0 0 0 0 #000;}
+.btn-next{flex:2;padding:13px;border-radius:9999px;background:var(--accent);
+  color:var(--ink);font-size:14px;font-weight:800;border:2px solid var(--border);cursor:pointer;
+  box-shadow:var(--shadow-hard);transition:transform .15s ease, box-shadow .15s ease;font-family:inherit;}
+.btn-next:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:var(--shadow-hard);}
+.btn-next:not(:disabled):hover{transform:translate(-3px,3px);box-shadow:0 0 0 0 #000;}
+
+/* ── EMAIL GATE ── */
+.gate-card{background:var(--card);border:2px solid var(--border);border-radius:20px;padding:40px;
+  text-align:center;animation:fadeUp .4s ease;box-shadow:var(--shadow-lg);}
+.gate-icon{font-size:54px;margin-bottom:14px;}
+.gate-title{font-size:26px;font-weight:900;letter-spacing:-.8px;margin-bottom:10px;color:var(--ink);}
+.gate-sub{font-size:14px;color:var(--ink-soft);line-height:1.6;margin-bottom:24px;max-width:420px;margin-left:auto;margin-right:auto;}
+.gate-sub strong{color:var(--ink);background:var(--accent);padding:1px 6px;border-radius:6px;}
+.gate-form{display:flex;flex-direction:column;gap:12px;max-width:460px;margin:0 auto;}
+.gate-row{display:flex;gap:10px;}
+.gate-row > *{flex:1;min-width:0;}
+.gate-form input[type="text"],.gate-form input[type="email"],.gate-form select{
+  padding:14px 18px;border-radius:9999px;
+  border:2px solid var(--border);background:#fff;color:var(--ink);font-size:15px;font-family:inherit;
+  box-shadow:-2px 2px 0 0 #000;transition:transform .12s ease, box-shadow .12s ease;
+  appearance:none;-webkit-appearance:none;width:100%;}
+.gate-form select{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='black' d='M6 8L0 0h12z'/></svg>");
+  background-repeat:no-repeat;background-position:right 20px center;padding-right:40px;cursor:pointer;}
+.gate-form input:focus,.gate-form select:focus{outline:none;transform:translate(-2px,2px);box-shadow:0 0 0 0 #000;}
+.gate-form input::placeholder{color:#A3A3A3;}
+.gate-error{display:none;background:#FEE2E2;border:2px solid var(--red);border-radius:12px;
+  padding:10px 14px;font-size:13px;color:var(--red);font-weight:700;text-align:left;}
+.gate-error.show{display:block;}
+@media(max-width:480px){ .gate-row{flex-direction:column;gap:12px;} }
+.gate-checkbox{display:flex;align-items:flex-start;gap:10px;font-size:12.5px;color:var(--ink-soft);text-align:left;padding:0 4px;}
+.gate-checkbox input{flex-shrink:0;margin-top:3px;padding:0;width:16px;height:16px;accent-color:var(--ink);}
+.btn-gate{padding:15px;border-radius:9999px;background:var(--accent);
+  color:var(--ink);font-size:15px;font-weight:800;border:2px solid var(--border);cursor:pointer;
+  box-shadow:var(--shadow-hard);transition:transform .15s ease, box-shadow .15s ease;font-family:inherit;}
+.btn-gate:hover{transform:translate(-3px,3px);box-shadow:0 0 0 0 #000;}
+.btn-gate:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:var(--shadow-hard);}
+.gate-skip{margin-top:18px;font-size:12.5px;color:var(--ink-soft);}
+.gate-skip a{cursor:pointer;text-decoration:underline;font-weight:600;color:var(--ink);}
+
+/* ── LOADING ── */
+.loading{text-align:center;padding:80px 20px;}
+.spinner{width:56px;height:56px;border:4px solid var(--ink);
+  border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 22px;
+  background:#fff;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loading p{color:var(--ink);font-size:15px;line-height:1.75;font-weight:600;}
+.loading-steps{margin-top:14px;font-size:13px;color:var(--ink);font-weight:700;
+  display:inline-block;background:#fff;border:2px solid var(--border);padding:5px 14px;border-radius:9999px;}
+
+/* ── RESULTS ── */
+.results{animation:fadeUp .4s ease;}
+.results-header{text-align:center;margin-bottom:32px;}
+.results-header h2{font-size:clamp(28px,4.6vw,40px);font-weight:900;letter-spacing:-1.1px;margin-bottom:10px;color:var(--ink);}
+.results-header p{color:var(--ink-soft);font-size:15px;max-width:520px;margin:0 auto;}
+.user-salute{display:inline-flex;padding:7px 16px;border-radius:9999px;background:#fff;
+  border:2px solid var(--border);color:var(--ink);font-size:13px;font-weight:800;margin-bottom:14px;
+  box-shadow:var(--shadow-hard);}
+.result-card{background:var(--card);border:2px solid var(--border);border-radius:20px;
+  padding:28px;margin-bottom:22px;box-shadow:var(--shadow-hard);}
+.result-card.top{background:var(--accent);box-shadow:var(--shadow-lg);}
+.result-rank{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px;flex-wrap:wrap;}
+.rank-badge{display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:9999px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;
+  border:2px solid var(--border);box-shadow:-2px 2px 0 0 #000;}
+.rank-1{background:#fff;color:var(--ink);}
+.rank-2{background:#fff;color:var(--ink);}
+.rank-3{background:#fff;color:var(--ink);}
+.match-score{font-size:13px;color:var(--ink);font-weight:700;
+  background:#fff;padding:5px 12px;border-radius:9999px;border:2px solid var(--border);
+  box-shadow:-2px 2px 0 0 #000;}
+.match-pct{font-weight:900;font-size:16px;}
+.match-pct.high{color:var(--green);}
+.match-pct.med{color:#B45309;}
+.result-title-row{display:flex;align-items:center;gap:14px;margin-bottom:12px;}
+.result-emoji{font-size:38px;background:#fff;border:2px solid var(--border);border-radius:14px;
+  width:58px;height:58px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  box-shadow:-2px 2px 0 0 #000;}
+.result-name{font-size:22px;font-weight:900;letter-spacing:-.5px;color:var(--ink);}
+.result-category{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+  color:var(--ink-soft);margin-top:4px;}
+.result-desc{font-size:14px;color:var(--ink);line-height:1.65;margin-bottom:20px;}
+.result-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;}
+.meta-item{background:#fff;border:2px solid var(--border);border-radius:12px;padding:12px;
+  box-shadow:-2px 2px 0 0 #000;}
+.meta-label{font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;
+  color:var(--ink-soft);margin-bottom:6px;}
+.meta-value{font-size:13.5px;font-weight:800;color:var(--ink);}
+.difficulty-stars{display:flex;gap:3px;}
+.star{width:11px;height:11px;border-radius:3px;border:1.5px solid var(--border);}
+.star.filled{background:var(--ink);}
+.star.empty{background:#fff;}
+.result-stack{margin-bottom:18px;}
+.stack-label{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;
+  color:var(--ink-soft);margin-bottom:8px;}
+.stack-pills{display:flex;flex-wrap:wrap;gap:7px;}
+.pill{padding:4px 12px;border-radius:9999px;font-size:12px;font-weight:700;
+  background:#fff;border:2px solid var(--border);color:var(--ink);box-shadow:-1px 1px 0 0 #000;}
+.first-step-box{background:#fff;border:2px solid var(--border);
+  border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:-2px 2px 0 0 #000;}
+.first-step-label{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;
+  color:var(--green);margin-bottom:6px;}
+.first-step-label::before{content:"👉 ";}
+.first-step-text{font-size:13.5px;color:var(--ink);line-height:1.6;}
+
+/* ── WHY BOX : Pourquoi c'est fait pour toi ── */
+.why-box{background:#FFF7E0;border:2px solid var(--border);
+  border-radius:14px;padding:16px 18px;margin-bottom:16px;box-shadow:-2px 2px 0 0 #000;}
+.why-label{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;
+  color:var(--ink);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.why-intro{font-size:13.5px;color:var(--ink);line-height:1.6;margin-bottom:10px;font-weight:600;}
+.why-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px;}
+.why-list li{font-size:13px;color:var(--ink);line-height:1.55;
+  padding-left:4px;display:flex;align-items:flex-start;gap:8px;}
+.why-list li strong{background:#fff;padding:1px 6px;border-radius:6px;border:1.5px solid var(--border);font-weight:700;}
+
+/* ── ARTICLES Snowball ── */
+.snowball-box{background:var(--lavender);border:2px solid var(--border);
+  border-radius:14px;padding:16px;box-shadow:-2px 2px 0 0 #000;}
+.snowball-label{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;
+  color:var(--ink);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.snowball-list{display:flex;flex-direction:column;gap:4px;}
+.snowball-link{font-size:13px;color:var(--ink);display:inline-flex;align-items:center;gap:7px;
+  padding:5px 0;transition:transform .15s;font-weight:600;}
+.snowball-link:hover{transform:translateX(3px);text-decoration:underline;}
+.snowball-link::before{content:"→";font-weight:900;}
+
+/* ── ACTIONS ── */
+.actions{margin-top:28px;margin-bottom:22px;display:flex;flex-direction:column;gap:14px;}
+.actions-title{text-align:center;font-size:12px;color:var(--ink);font-weight:800;letter-spacing:.8px;
+  text-transform:uppercase;}
+.actions-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+.btn-action{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:9999px;
+  font-size:13px;font-weight:700;cursor:pointer;border:2px solid var(--border);
+  background:#fff;color:var(--ink);text-decoration:none;font-family:inherit;
+  box-shadow:var(--shadow-hard);transition:transform .15s ease, box-shadow .15s ease;}
+.btn-action:hover{transform:translate(-3px,3px);box-shadow:0 0 0 0 #000;color:var(--ink);text-decoration:none;}
+.btn-action.primary{background:var(--accent);}
+.btn-action.success{background:var(--green);color:#fff;}
+
+/* ── CTA BOX après résultats ── */
+.cta-box{background:#fff;border:2px solid var(--border);border-radius:20px;padding:30px;text-align:center;
+  margin-top:24px;box-shadow:var(--shadow-lg);}
+.cta-box h3{font-size:22px;font-weight:900;letter-spacing:-.5px;margin-bottom:10px;color:var(--ink);}
+.cta-box p{font-size:14.5px;color:var(--ink-soft);margin-bottom:20px;line-height:1.6;max-width:500px;margin-left:auto;margin-right:auto;}
+.cta-box .btn-action{padding:14px 28px;font-size:15px;background:var(--accent);}
+
+.restart-wrap{text-align:center;margin-top:24px;}
+.btn-restart{padding:11px 24px;border-radius:9999px;border:2px solid var(--border);
+  color:var(--ink);font-size:13px;font-weight:700;cursor:pointer;background:#fff;
+  box-shadow:var(--shadow-hard);transition:transform .15s ease, box-shadow .15s ease;font-family:inherit;}
+.btn-restart:hover{transform:translate(-3px,3px);box-shadow:0 0 0 0 #000;}
+
+/* tip box */
+.tip-box{background:#fff;border:2px solid var(--border);
+  border-radius:14px;padding:18px 20px;margin-bottom:24px;font-size:13.5px;
+  color:var(--ink);line-height:1.7;box-shadow:-2px 2px 0 0 #000;}
+.tip-box strong{background:var(--accent);padding:1px 6px;border-radius:6px;}
+
+/* hidden */
+.hidden{display:none!important;}
+@media(max-width:560px){
+  header{padding:32px 0 24px;}
+  .result-meta{grid-template-columns:1fr 1fr;}
+  .question-card,.gate-card{padding:22px;}
+  .hero-stats{flex-direction:column;gap:8px;}
+  .nav-buttons{flex-direction:column;}
+  .btn-prev,.btn-next{flex:none;width:100%;}
+}
+
+/* ══════════════════════════════════════════════════════════
+   PDF INTRO PAGE — affichée uniquement lors de l'export PDF.
+   En temps normal, on la positionne hors écran pour permettre
+   à html2canvas de mesurer/capturer, sans perturber le layout.
+   ══════════════════════════════════════════════════════════ */
+/* Largeur 900px × ratio A4 (1.414) ≈ 1272px de hauteur max.
+   Tout est serré pour tenir sur une seule page A4. */
+#pdf-intro{
+  position:absolute; left:-99999px; top:0;
+  width:900px; background:var(--bg);
+  padding:28px 40px 24px; color:var(--ink);
+  font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+}
+#pdf-intro.exporting{position:static; left:auto;}
+.pdf-header{text-align:center;margin-bottom:16px;}
+.pdf-header .badge{margin-bottom:8px;}
+.pdf-title{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:4px 0 6px;line-height:1.1;}
+.pdf-subtitle{font-size:13.5px;line-height:1.45;max-width:640px;margin:0 auto;color:var(--ink);}
+.pdf-section{background:var(--card);border:2px solid var(--border);border-radius:16px;
+  padding:16px 20px;margin-bottom:12px;box-shadow:var(--shadow-hard);}
+.pdf-eyebrow{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;background:var(--bg);padding:3px 9px;border:1.5px solid var(--border);
+  border-radius:999px;margin-bottom:8px;}
+.pdf-h2{font-size:18px;font-weight:800;line-height:1.2;margin-bottom:6px;letter-spacing:-.01em;}
+.pdf-lead{font-size:12.5px;line-height:1.5;margin-bottom:10px;color:var(--ink);}
+.pdf-mistakes{display:flex;flex-direction:column;gap:7px;}
+.pdf-mistake{display:flex;gap:11px;padding:9px 12px;background:var(--bg-soft);
+  border:2px solid var(--border);border-radius:12px;align-items:flex-start;}
+.pdf-mistake-num{flex:0 0 auto;font-size:14px;font-weight:800;background:#000;color:var(--bg);
+  border-radius:8px;padding:4px 8px;min-width:34px;text-align:center;line-height:1;
+  display:flex;align-items:center;justify-content:center;}
+.pdf-mistake-title{font-weight:800;font-size:13.5px;margin-bottom:2px;}
+.pdf-mistake-body{font-size:12px;line-height:1.55;}
+.pdf-mistake-body strong{font-weight:800;}
+.pdf-mistake-body .hl{background:var(--accent);padding:1px 5px;border-radius:4px;
+  font-weight:800;white-space:nowrap;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;}
+
+.pdf-about-row{display:flex;gap:16px;align-items:center;}
+.pdf-about-photo{flex:0 0 96px;width:96px;height:96px;border:2px solid var(--border);
+  border-radius:14px;overflow:hidden;box-shadow:var(--shadow-hard);background:var(--bg);
+  display:flex;align-items:center;justify-content:center;}
+.pdf-about-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+.pdf-avatar-fallback{font-size:36px;font-weight:800;color:var(--ink);letter-spacing:-.02em;}
+.pdf-about-text p{font-size:12.5px;line-height:1.45;margin-bottom:4px;}
+.pdf-about-text p strong{font-weight:800;}
+.pdf-about-text .hl{background:var(--accent);padding:1px 5px;border-radius:4px;
+  font-weight:800;white-space:nowrap;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;}
+.pdf-books-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;}
+.pdf-book{background:var(--bg-soft);border:2px solid var(--border);border-radius:10px;padding:9px 11px;}
+.pdf-book-title{font-weight:800;font-size:12.5px;line-height:1.2;margin-bottom:2px;}
+.pdf-book-meta{font-size:10.5px;color:var(--ink-soft);margin-bottom:4px;font-weight:600;}
+.pdf-book-desc{font-size:11.5px;line-height:1.4;}
+
+.pdf-ctas{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px;}
+.pdf-cta{background:var(--bg);border:2px solid var(--border);border-radius:12px;padding:10px 11px;
+  box-shadow:var(--shadow-hard);display:flex;flex-direction:column;}
+.pdf-cta-icon{font-size:20px;margin-bottom:2px;line-height:1;}
+.pdf-cta-title{font-weight:800;font-size:12.5px;margin-bottom:4px;}
+.pdf-cta-desc{font-size:11px;line-height:1.4;margin-bottom:7px;flex-grow:1;}
+.pdf-cta-link{font-size:10.5px;font-weight:700;color:var(--ink);background:#fff;
+  border:1.5px solid var(--border);padding:3px 8px;border-radius:999px;display:inline-block;
+  align-self:flex-start;}
+
+.pdf-footer-signature{text-align:center;margin-top:10px;font-size:10.5px;opacity:.75;font-weight:600;}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="wrapper">
+
+<!-- HERO -->
+<header id="hero">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path fill="#000" d="M57.66 19.89c.05-.01.1-.02.15-.03 1.34-.13 2.62.27 3.62 1.16 1.86 1.64 2.46 5.19 3.04 7.5 1.95 7.66 2.98 15.66 3.76 23.51.79 7.96 1.35 15.92 1.68 23.91.18 4.39.22 8.78.46 13.18 1.43-.4 2.86-1.4 3.86-2.5 3.86-4.27 3.65-12.44 2.56-17.71-.35-1.68-1.29-3.96-1.35-5.58-.05-1.21.62-2.65 1.43-3.52a5.9 5.9 0 0 1 4.29-1.94c1.39-.05 2.83.37 3.85 1.35 2.39 2.27 3.19 9.76 3.29 13 .2 6.71-1.07 14.39-5.86 19.47-2.54 2.68-5.1 4.47-8.67 5.53-1.07.32-2.16.61-3.28.64-.01 1.68-.1 3.36-.12 5.04l-.04 4.97c-.13 3.65-.39 7.32-.4 10.97 2.17.04 4.72.6 6.71 1.46-5.79-.38-11.47-.83-17.25-.04-1.34 0-4.12.4-5.38.81-.15-.49-.4-1.12-.31-1.64.57-.53 3.92-.34 4.81-.33l-.22-27.69c-.02-1.91-.19-3.8-.19-5.71l-.11-.1.11-.05v-.31c-.5-.45-2.09-.93-2.77-1.28-1.85-.97-3.61-1.96-5.32-3.17-6.81-4.81-10.72-12.32-12.09-20.41-.75-4.47-.77-8.97-.32-13.47.17-1.77.19-3.59 1.27-5.09a5.9 5.9 0 0 1 4.74-2.3c1.53-.22 3.2.3 4.43 1.22 1 .74 1.64 1.72 1.89 2.93.4 2.01-.2 5.04-.34 7.16-.2 2.83-.19 5.94.23 8.75.9 5.96 3.82 11.76 8.74 15.38.02-3.9-.32-7.84-.65-11.73-.66-7.96-1.59-15.96-3.3-23.76-.47-2.17-.94-4.33-1.57-6.45-.52-1.75-1.26-3.58-1.58-5.38-.27-1.5.22-2.82 1.09-4.03 1.46-2.03 3.7-3.33 6.13-3.73Z"/>
+      </svg>
+    </div>
+    <div class="logo-text">Side Business Matcher</div>
+  </div>
+  <h1>Quel Side Business<br/><span class="gradient">est fait pour toi ?</span></h1>
+  <p class="hero-sub">10 questions. 3 minutes. Un rapport personnalisé basé sur ton profil, tes compétences et ta situation — inspiré de la méthodologie du livre <em>Gagnez de l'argent grâce au Side Business</em> de Nicolas Filali.</p>
+  <div class="hero-stats">
+    <div>🎯 <span>13</span> modèles</div>
+    <div>⚡ <span>3 min</span></div>
+    <div>📧 <span>Rapport offert</span></div>
+  </div>
+  <button class="btn btn-start" onclick="startQuiz()">Découvrir mon profil</button>
+  <div class="hero-footer">100 % gratuit · Aucun compte requis</div>
+</header>
+
+<!-- QUIZ -->
+<div id="quiz" class="hidden">
+  <div class="progress-wrap">
+    <div class="progress-header">
+      <span class="progress-label">Ton profil</span>
+      <span class="progress-count" id="progress-count">1 / 10</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:10%"></div></div>
+  </div>
+  <div id="question-container"></div>
+</div>
+
+<!-- EMAIL GATE -->
+<div id="gate" class="hidden">
+  <div class="gate-card">
+    <div class="gate-icon">🌵</div>
+    <div class="gate-title">Ton rapport est prêt.</div>
+    <p class="gate-sub">Laisse-moi ton email : je t'envoie ton rapport + <strong>1 newsletter par semaine</strong> avec une nouvelle idée de Side Business décortiquée. Désinscription en 1 clic.</p>
+    <form class="gate-form" onsubmit="submitEmail(event)">
+      <div class="gate-row">
+        <input type="text" id="gate-firstname" placeholder="Prénom" required/>
+        <input type="text" id="gate-lastname" placeholder="Nom" required/>
+      </div>
+      <input type="email" id="gate-email" placeholder="ton@email.com" required/>
+      <select id="gate-situation" required>
+        <option value="" disabled selected>Où en es-tu dans ton projet ?</option>
+        <option value="seeking_idea">🌱 Je cherche encore mon idée</option>
+        <option value="validating">🔍 J'ai une idée, je veux la valider</option>
+        <option value="launching">🚀 Je veux lancer rapidement</option>
+        <option value="scaling">💰 J'ai déjà lancé, je veux scaler</option>
+        <option value="curious">🤔 Je suis juste curieux</option>
+      </select>
+      <label class="gate-checkbox">
+        <input type="checkbox" id="gate-consent" required/>
+        <span>J'accepte de recevoir la newsletter Side Business Facile (1 email/semaine, sans spam). Désinscription en 1 clic.</span>
+      </label>
+      <div class="gate-error" id="gate-error"></div>
+      <button type="submit" class="btn-gate" id="gate-btn">Recevoir mon rapport 🚀</button>
+    </form>
+    <div class="gate-skip">
+      Déjà abonné ? <a onclick="skipGate()">Voir mes résultats directement</a>
+    </div>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="loading" class="loading hidden">
+  <div class="spinner"></div>
+  <p>Analyse de ton profil en cours…<br/>Matching avec 13 modèles de Side Business…</p>
+  <div class="loading-steps" id="loading-steps">⚙️ Calcul de ton score sur 10 dimensions</div>
+</div>
+
+<!-- RESULTS -->
+<div id="results" class="results hidden">
+  <div id="results-capture">
+    <div class="results-header">
+      <div class="user-salute hidden" id="user-salute"></div>
+      <div class="badge" style="margin-bottom:16px;"><div class="badge-dot"></div>Ton rapport personnalisé</div>
+      <h2>Tes <span class="gradient">3 meilleures</span> opportunités</h2>
+      <p>Sélectionnées selon ton profil, tes ressources et tes objectifs — méthode Side Business Facile.</p>
+    </div>
+    <div id="tip-container"></div>
+    <div id="results-list"></div>
+  </div>
+
+  <!-- Actions share / pdf -->
+  <div class="actions">
+    <div class="actions-title">Partager ou télécharger ton rapport</div>
+    <div class="actions-row">
+      <button class="btn-action primary" onclick="exportPDF()">📄 Télécharger en PDF</button>
+      <a class="btn-action" id="share-linkedin" target="_blank" rel="noopener">in Partager sur LinkedIn</a>
+      <a class="btn-action" id="share-x" target="_blank" rel="noopener">𝕏 Partager sur X</a>
+      <button class="btn-action" onclick="copyLink(this)">🔗 Copier le lien</button>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-box">
+    <h3>🤠 Prêt à passer à l'action ?</h3>
+    <p>Rejoins la communauté Side Business Facile sur Skool pour être accompagné chaque semaine dans le lancement de ton Side Business : +150 vidéos de formation, coaching hebdo, communauté active.</p>
+    <a href="https://www.skool.com/side-business-facile/about" target="_blank" class="btn-action primary">Lancer mon Side Business 🚀</a>
+  </div>
+
+  <div class="restart-wrap">
+    <button class="btn-restart" onclick="restart()">↺ Recommencer le quiz</button>
+  </div>
+</div>
+
+<!-- ─── PDF INTRO (rendue off-screen, ajoutée en page 1 du PDF uniquement) ─── -->
+<div id="pdf-intro" aria-hidden="true">
+
+  <!-- Header -->
+  <div class="pdf-header">
+    <div class="badge"><div class="badge-dot"></div>Ton rapport personnalisé</div>
+    <h1 class="pdf-title" id="pdf-intro-title">Avant de passer au rapport…</h1>
+    <p class="pdf-subtitle">Les 3 blocages qui empêchent 9 personnes sur 10 de lancer leur Side Business — et comment Side Business Facile va te permettre de les contourner.</p>
+  </div>
+
+  <!-- PROBLÈME + 3 ERREURS -->
+  <div class="pdf-section">
+    <div class="pdf-eyebrow">⚠️ Le problème</div>
+    <h2 class="pdf-h2">Pourquoi 90% des gens ne se lancent jamais</h2>
+    <p class="pdf-lead">Entreprendre n'a jamais été aussi rapide, simple et accessible. Mais ne tombe pas dans le piège du vocabulaire : <strong>simple ne veut pas dire facile</strong>. Ce qui bloque la majorité des gens, ce n'est pas la méthode — c'est 3 maladies mentales que tout aspirant entrepreneur rencontre.</p>
+    <div class="pdf-mistakes">
+      <div class="pdf-mistake">
+        <div class="pdf-mistake-num">01</div>
+        <div class="pdf-mistake-content">
+          <div class="pdf-mistake-title">🦠 L'excusite</div>
+          <div class="pdf-mistake-body">« Pas le temps », « pas d'argent », « pas la bonne idée », « trop risqué », « pas les compétences »… L'excusite, c'est trouver une raison pour ne pas avancer. La <span class="hl">cause n°1</span> de l'échec.</div>
+        </div>
+      </div>
+      <div class="pdf-mistake">
+        <div class="pdf-mistake-num">02</div>
+        <div class="pdf-mistake-content">
+          <div class="pdf-mistake-title">📚 La surformation</div>
+          <div class="pdf-mistake-body">Pour se rassurer, on se forme encore et encore. On empile cours, podcasts et livres… mais on ne lance jamais rien. L'apprentissage devient une <span class="hl">zone de confort</span>, pas un levier d'action.</div>
+        </div>
+      </div>
+      <div class="pdf-mistake">
+        <div class="pdf-mistake-num">03</div>
+        <div class="pdf-mistake-content">
+          <div class="pdf-mistake-title">🔧 Le syndrome de l'ingénieur</div>
+          <div class="pdf-mistake-body">Vouloir un produit parfait avant de le montrer à un seul client. Des mois de dev, 0€ encaissé. Un <span class="hl">MVP qui vend</span> bat un produit parfait invendu, à chaque fois.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUI JE SUIS + LIVRES -->
+  <div class="pdf-section">
+    <div class="pdf-eyebrow">👋 Qui je suis</div>
+    <div class="pdf-about-row">
+      <div class="pdf-about-photo">
+        <img src="nic-portrait.png" alt="Nicolas Filali" onerror="this.parentElement.innerHTML='<div class=&quot;pdf-avatar-fallback&quot;>NF</div>'"/>
+      </div>
+      <div class="pdf-about-text">
+        <h2 class="pdf-h2" style="margin-bottom:8px;">Bonjour, ici Nic 👋</h2>
+        <p>Je suis le fondateur de <span class="hl">Side Business Facile</span>, un écosystème pour celles et ceux qui veulent se lancer, entreprendre, apprendre et vivre de leurs projets.</p>
+        <p>Serial entrepreneur, j'ai lancé plus de <span class="hl">30 Side Business</span> et accompagné des centaines de personnes comme consultant et coach. Mission : aider <span class="hl">1 000 personnes</span> à se lancer.</p>
+      </div>
+    </div>
+    <div class="pdf-eyebrow" style="margin-top:20px;">📚 Mes livres</div>
+    <div class="pdf-books-grid">
+      <div class="pdf-book">
+        <div class="pdf-book-title">Gagner de l'argent grâce au Side Business</div>
+        <div class="pdf-book-meta">Éditions Vuibert · Préface de Kévin Jourdan</div>
+        <div class="pdf-book-desc">Le guide complet pour lancer une activité complémentaire rentable : méthode pas-à-pas, inspirée de 30+ projets lancés.</div>
+      </div>
+      <div class="pdf-book">
+        <div class="pdf-book-title">La Formule Magique pour lancer votre Side Business</div>
+        <div class="pdf-book-meta">Co-écrit avec Luca Fancello · 2024</div>
+        <div class="pdf-book-desc">Trouver son idée, générer des revenus passifs, et construire des systèmes qui rapportent même quand tu n'es pas là.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOLUTION + CTAs -->
+  <div class="pdf-section">
+    <div class="pdf-eyebrow">✨ La solution</div>
+    <h2 class="pdf-h2">Comment Side Business Facile t'aide à passer à l'action</h2>
+    <p class="pdf-lead">L'écosystème Side Business Facile est conçu pour court-circuiter les 3 maladies ci-dessus : une méthode claire, des actions concrètes chaque semaine, une communauté qui pousse, un accompagnement sur-mesure si besoin.</p>
+    <div class="pdf-ctas">
+      <div class="pdf-cta">
+        <div class="pdf-cta-icon">📖</div>
+        <div class="pdf-cta-title">Les 2 livres</div>
+        <div class="pdf-cta-desc">La méthode complète, clé en main, lisible sur une semaine. De l'idée à la première vente.</div>
+        <div class="pdf-cta-link">nicolasfilali.com/livre</div>
+      </div>
+      <div class="pdf-cta">
+        <div class="pdf-cta-icon">🤠</div>
+        <div class="pdf-cta-title">Communauté Skool</div>
+        <div class="pdf-cta-desc">+150 vidéos de formation, coaching hebdo, communauté active pour passer à l'action sans rester seul.</div>
+        <div class="pdf-cta-link">skool.com/side-business-facile</div>
+      </div>
+      <div class="pdf-cta">
+        <div class="pdf-cta-icon">🎯</div>
+        <div class="pdf-cta-title">Coaching 1-on-1</div>
+        <div class="pdf-cta-desc">Un accompagnement personnalisé pour aller plus vite et éviter les erreurs classiques de démarrage.</div>
+        <div class="pdf-cta-link">nicolasfilali.com/offres</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pdf-footer-signature">👇 Tes 3 meilleures opportunités au verso · Un projet de sidebusinessfacile.com</div>
+</div>
+
+<!-- FOOTER GLOBAL (visible sur toutes les pages) -->
+<footer class="site-footer">
+  Un projet de <a href="https://sidebusinessfacile.com/" target="_blank" rel="noopener">sidebusinessfacile.com</a>
+</footer>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// CONFIG — Endpoint Brevo (Netlify Function recommandée)
+// ═══════════════════════════════════════════════════════════
+// En dev/local : laisse vide, la soumission sera juste loggée.
+// En prod Netlify : '/.netlify/functions/subscribe'
+// Autre hébergeur : remplace par ton endpoint serverless.
+const SUBSCRIBE_ENDPOINT = '/.netlify/functions/subscribe';
+
+// Mappe les codes de situation vers un label lisible (pour Brevo)
+const situationLabels = {
+  seeking_idea: "Cherche une idée",
+  validating:   "A une idée, veut valider",
+  launching:    "Veut lancer rapidement",
+  scaling:      "Déjà lancé, veut scaler",
+  curious:      "Juste curieux",
+};
+
+// ═══════════════════════════════════════════════════════════
+// TRACKING (Plausible/GA ready — safe no-op si pas installé)
+// ═══════════════════════════════════════════════════════════
+function track(event, props){
+  try { if (window.plausible) window.plausible(event, {props}); } catch(e){}
+  try { if (window.gtag) window.gtag('event', event, props||{}); } catch(e){}
+  console.log('[track]', event, props||'');
+}
+
+// ═══════════════════════════════════════════════════════════
+// QUESTIONS
+// ═══════════════════════════════════════════════════════════
+const questions = [
+  {
+    id: 'time', number: '01',
+    text: "Combien d'heures par semaine pouvez-vous consacrer à votre Side Business ?",
+    hint: "Soyez honnête — la disponibilité conditionne tout le reste.",
+    options: [
+      { icon: '🌙', title: 'Moins de 5h/semaine', desc: 'Je suis très occupé. Je cherche quelque chose de léger à gérer.', value: 'very_low' },
+      { icon: '⏱️', title: '5 à 10h/semaine', desc: 'Quelques soirées et un peu de weekend. C\'est réaliste pour moi.', value: 'low' },
+      { icon: '💪', title: '10 à 20h/semaine', desc: 'Je peux y consacrer une bonne partie de mon temps libre.', value: 'medium' },
+      { icon: '🚀', title: 'Plus de 20h/semaine', desc: 'Je suis prêt à m\'investir massivement pour aller vite.', value: 'high' },
+    ]
+  },
+  {
+    id: 'budget', number: '02',
+    text: 'Quel budget initial êtes-vous prêt à investir ?',
+    hint: "Le budget de départ détermine quels modèles sont accessibles dès maintenant.",
+    options: [
+      { icon: '🆓', title: 'Zéro euro', desc: 'Je veux démarrer sans risque financier, idéalement gratuit.', value: 'zero' },
+      { icon: '💶', title: "Jusqu'à 500€", desc: 'Je peux investir un peu pour les bons outils ou une formation.', value: 'low' },
+      { icon: '💰', title: 'Entre 500€ et 2.000€', desc: "J'ai un budget correct et je suis prêt à l'investir intelligemment.", value: 'medium' },
+      { icon: '🏦', title: 'Plus de 2.000€', desc: 'Je dispose d\'un capital et je cherche à le faire travailler.', value: 'high' },
+    ]
+  },
+  {
+    id: 'risk', number: '03',
+    text: 'Comment définiriez-vous votre rapport au risque ?',
+    hint: "Votre tolérance au risque influence profondément le bon modèle pour vous.",
+    options: [
+      { icon: '🛡️', title: 'Très prudent', desc: 'Je ne veux perdre aucun euro. La sécurité avant tout.', value: 'low' },
+      { icon: '⚖️', title: 'Modéré', desc: 'Je peux perdre un peu si l\'apprentissage en vaut la peine.', value: 'medium' },
+      { icon: '⚡', title: 'Fonceur', desc: 'Je suis prêt à investir et à prendre des risques pour avancer vite.', value: 'high' },
+    ]
+  },
+  {
+    id: 'tech', number: '04',
+    text: 'Comment évaluez-vous vos compétences digitales et techniques ?',
+    hint: "Pas besoin d'être développeur pour la plupart des modèles — soyez honnête.",
+    options: [
+      { icon: '🐣', title: 'Débutant', desc: "J'utilise surtout email, réseaux sociaux et outils courants.", value: 'beginner' },
+      { icon: '🔧', title: 'Intermédiaire', desc: "Je sais créer un site, utiliser des outils no-code, travailler avec l'IA.", value: 'intermediate' },
+      { icon: '⚙️', title: 'Avancé', desc: "Je sais coder, automatiser, déployer des applications web.", value: 'advanced' },
+    ]
+  },
+  {
+    id: 'goal', number: '05',
+    text: 'Quel est votre objectif financier principal ?',
+    hint: "L'objectif détermine le véhicule. Ne montez pas dans une Ferrari si vous voulez faire un tour tranquille.",
+    options: [
+      { icon: '☕', title: 'Un complément de 200 à 800€/mois', desc: 'Je veux un revenu d\'appoint régulier, sans me prendre la tête.', value: 'small' },
+      { icon: '📈', title: 'Remplacer partiellement mon salaire (1.000-3.000€/mois)', desc: "Je vise un vrai Side Business qui compte dans mes revenus.", value: 'medium' },
+      { icon: '🏆', title: 'Construire un vrai business (5.000€/mois+)', desc: "Mon ambition est de créer quelque chose de scalable et durable.", value: 'big' },
+    ]
+  },
+  {
+    id: 'style', number: '06',
+    text: 'Quel style de travail vous correspond le mieux ?',
+    hint: "Aligner votre Side Business avec votre style naturel multiplie vos chances de tenir sur la durée.",
+    options: [
+      { icon: '✍️', title: 'Créer du contenu et partager mon expertise', desc: 'J\'aime écrire, enseigner, inspirer, construire une audience.', value: 'content' },
+      { icon: '🤝', title: 'Rendre service à des clients', desc: 'J\'aime aider concrètement, résoudre des problèmes pour des gens.', value: 'service' },
+      { icon: '📦', title: 'Vendre des produits', desc: 'J\'aime le commerce, sourcer, vendre, optimiser des marges.', value: 'product' },
+      { icon: '🔨', title: 'Construire des outils et des systèmes', desc: 'J\'aime créer des choses qui fonctionnent sans moi, automatiser.', value: 'build' },
+    ]
+  },
+  {
+    id: 'speed', number: '07',
+    text: "Dans quel délai voulez-vous toucher vos premiers euros ?",
+    hint: "Certains modèles génèrent des revenus en 48h. D'autres demandent 6 à 12 mois de patience.",
+    options: [
+      { icon: '⚡', title: "Le plus vite possible (sous 1 mois)", desc: 'J\'ai besoin de valider rapidement et/ou de revenus immédiats.', value: 'fast' },
+      { icon: '📅', title: 'Dans 1 à 3 mois', desc: 'Je peux attendre un peu le temps de construire quelque chose de solide.', value: 'medium' },
+      { icon: '🌱', title: '6 mois ou plus', desc: "Je joue sur le long terme et je construis un actif durable.", value: 'slow' },
+    ]
+  },
+  {
+    id: 'expertise', number: '08', multi: true,
+    text: 'Dans quels domaines as-tu une expertise ou une vraie passion ?',
+    hint: "Plusieurs choix possibles — tes zones de génie sont ton plus grand avantage compétitif.",
+    options: [
+      { icon: '📣', title: 'Marketing, communication, réseaux sociaux', desc: 'Je maîtrise le storytelling, la pub, le copywriting, LinkedIn...', value: 'marketing' },
+      { icon: '💻', title: 'Tech, développement, automatisation, IA', desc: 'Je suis à l\'aise avec le code, les outils no-code, les workflows IA.', value: 'tech' },
+      { icon: '🛒', title: 'Commerce, vente, e-commerce', desc: 'Je connais les mécanismes de vente, les marges, les marketplaces.', value: 'commerce' },
+      { icon: '🎨', title: 'Création (design, écriture, photo, vidéo)', desc: 'Je crée avec talent : contenu visuel, textes, médias...', value: 'creative' },
+      { icon: '🎓', title: 'Conseil, coaching, formation, expertise métier', desc: 'J\'ai un savoir-faire reconnu que d\'autres voudraient acquérir.', value: 'coaching' },
+    ]
+  },
+  {
+    id: 'passive', number: '09',
+    text: 'Quelle est votre priorité entre liberté de temps et revenus rapides ?',
+    hint: "Il n'y a pas de mauvaise réponse — mais il est crucial d'être honnête avec soi-même.",
+    options: [
+      { icon: '🏖️', title: 'Liberté maximale — revenus passifs', desc: "Je veux créer un système qui tourne sans moi, même si ça prend du temps.", value: 'passive' },
+      { icon: '⚖️', title: 'Équilibre — actif mais raisonnable', desc: "Je veux m'impliquer, mais garder du temps pour ma vie personnelle.", value: 'balanced' },
+      { icon: '🏃', title: 'Revenus d\'abord — je travaille maintenant', desc: "Je préfère des revenus rapides, quitte à y passer plus de temps au départ.", value: 'active' },
+    ]
+  },
+  {
+    id: 'acquisition', number: '10', multi: true,
+    text: "Comment préfères-tu attirer tes premiers clients ou ton audience ?",
+    hint: "Plusieurs choix possibles — c'est ton style naturel qui te fera tenir dans la durée.",
+    options: [
+      { icon: '🗣️', title: 'Vente directe & prospection', desc: "J'aime parler aux gens, DM LinkedIn, appels découverte, networking.", value: 'direct_sales' },
+      { icon: '💸', title: 'Publicité payante (Meta, Google, YouTube Ads)', desc: "Je veux tester des campagnes Facebook, Instagram, TikTok ou Google Ads.", value: 'paid_ads' },
+      { icon: '📝', title: 'Contenu écrit', desc: "LinkedIn, Twitter/X, newsletter, articles de blog — j'aime écrire.", value: 'written_content' },
+      { icon: '🎥', title: 'Contenu vidéo', desc: "YouTube, TikTok, Reels, Shorts — je suis à l'aise (ou je veux l'être) face caméra.", value: 'video_content' },
+      { icon: '🔍', title: 'SEO & contenu long-form', desc: "Articles de fond référencés sur Google, jouer la carte de la patience.", value: 'seo_longform' },
+      { icon: '🤫', title: 'Bouche-à-oreille & partenariats', desc: "Je suis plutôt réservé, je préfère faire jouer mon réseau et des partenariats.", value: 'word_of_mouth' },
+    ]
+  },
+];
+
+// ═══════════════════════════════════════════════════════════
+// SIDE BUSINESSES DATABASE (v2 — enrichie + articles Snowball)
+// ═══════════════════════════════════════════════════════════
+const SNOWBALL_BASE = 'https://media.snowball.xyz/article/';
+
+const businesses = [
+  {
+    id: 'freelance', emoji: '💻', name: 'Freelancing & Micro-services',
+    category: 'Side Business de Service',
+    desc: "Vendre vos compétences existantes (design, dev, SEO, copywriting, automatisation IA, gestion de projets...) en tant que prestataire indépendant. Le modèle le plus rapide pour générer un premier revenu.",
+    difficulty: 2, timeToRevenue: '2 à 4 semaines', revenueRange: '500 – 5.000€/mois', budgetMin: 0,
+    stack: ['Malt.fr', 'Comeup', 'Fiverr', 'LinkedIn', 'Notion', 'Stripe'],
+    firstStep: "Listez vos 3 compétences les plus valorisées. Créez un profil sur Malt.fr et envoyez 10 messages LinkedIn à d'anciens collègues ou contacts professionnels cette semaine.",
+    snowballArticles: [
+      { title: "🧰 La toolbox pour lancer un side business (partie 1)", url: SNOWBALL_BASE + "la-toolbox-pour-lancer-un-side-busi" },
+      { title: "⏱️ Trouver du temps pour ton side business", url: SNOWBALL_BASE + "trouver-du-temps-pour-ton-side-busi" },
+      { title: "☠️ 3 erreurs fatales quand on lance un side business", url: SNOWBALL_BASE + "3-erreurs-fatales-quand-on-lance-un" },
+    ],
+    weights: { time:{very_low:1,low:3,medium:5,high:5}, budget:{zero:5,low:5,medium:5,high:5}, risk:{low:5,medium:5,high:3}, tech:{beginner:2,intermediate:4,advanced:5}, goal:{small:3,medium:5,big:3}, style:{content:2,service:5,product:1,build:3}, speed:{fast:5,medium:4,slow:2}, expertise:{marketing:4,tech:5,commerce:3,creative:4,coaching:4}, passive:{passive:1,balanced:4,active:5} }
+  },
+  {
+    id: 'coaching', emoji: '🎓', name: 'Coaching & Consulting',
+    category: 'Side Business de Service',
+    desc: "Monétiser votre expertise en accompagnant des clients individuellement ou en groupe. Le modèle le plus simple et le plus rapide si vous avez un savoir-faire que d'autres veulent acquérir.",
+    difficulty: 2, timeToRevenue: '1 à 3 semaines', revenueRange: '500 – 8.000€/mois', budgetMin: 0,
+    stack: ['Calendly', 'Zoom', 'Notion', 'Stripe', 'LinkedIn', 'Systeme.io'],
+    firstStep: "Définissez votre problème n°1 que vous résolvez pour vos clients. Proposez 3 calls de coaching offerts cette semaine pour valider votre offre et récolter des témoignages.",
+    snowballArticles: [
+      { title: "✅ Comment bien choisir son idée de side business ?", url: SNOWBALL_BASE + "comment-bien-choisir-son-idee-de-si" },
+      { title: "🧠 Mindset : les fondations pour démarrer un projet", url: SNOWBALL_BASE + "mindset-les-fondations-pour-demarre" },
+    ],
+    weights: { time:{very_low:2,low:3,medium:5,high:5}, budget:{zero:5,low:5,medium:5,high:5}, risk:{low:5,medium:5,high:3}, tech:{beginner:4,intermediate:5,advanced:5}, goal:{small:3,medium:5,big:4}, style:{content:3,service:5,product:1,build:2}, speed:{fast:5,medium:4,slow:2}, expertise:{marketing:3,tech:3,commerce:4,creative:3,coaching:5}, passive:{passive:1,balanced:4,active:5} }
+  },
+  {
+    id: 'formation', emoji: '📚', name: 'Formation en ligne',
+    category: 'Side Business de Produit',
+    desc: "Transformer votre expertise en une formation vidéo vendable sur Udemy, votre propre plateforme, ou en one-shot. Vous travaillez une fois, vous vendez en continu.",
+    difficulty: 3, timeToRevenue: '4 à 8 semaines', revenueRange: '300 – 10.000€/mois', budgetMin: 0,
+    stack: ['Teachable', 'Podia', 'Systeme.io', 'Udemy', 'Loom', 'Stripe', 'Canva'],
+    firstStep: "Validez votre formation avant de la créer : rédigez un titre et un programme en 5 modules et demandez à 20 personnes dans votre réseau si elles l'achèteraient et à quel prix.",
+    snowballArticles: [
+      { title: "💌 De hackeur de SMS à +50k élèves avec des formations en ligne", url: SNOWBALL_BASE + "de-hackeur-de-sms-a-50k-eleves-avec" },
+      { title: "👵👴 Formation ChatGPT pour les séniors", url: SNOWBALL_BASE + "formation-chatgpt-pour-les-seniors" },
+    ],
+    weights: { time:{very_low:1,low:2,medium:4,high:5}, budget:{zero:4,low:5,medium:5,high:5}, risk:{low:4,medium:5,high:5}, tech:{beginner:3,intermediate:5,advanced:5}, goal:{small:3,medium:5,big:5}, style:{content:5,service:2,product:3,build:3}, speed:{fast:1,medium:3,slow:5}, expertise:{marketing:4,tech:4,commerce:3,creative:4,coaching:5}, passive:{passive:5,balanced:4,active:2} }
+  },
+  {
+    id: 'newsletter', emoji: '📧', name: 'Newsletter monétisée',
+    category: "Side Business d'Audience",
+    desc: "Construire une audience autour d'un sujet de niche et la monétiser via abonnements payants, sponsoring, ou produits affiliés. Le modèle préféré des créateurs de contenu à long terme.",
+    difficulty: 3, timeToRevenue: '3 à 9 mois', revenueRange: '200 – 15.000€/mois', budgetMin: 0,
+    stack: ['Beehiiv', 'Substack', 'Mailchimp', 'Convertkit', 'Typeform', 'Stripe'],
+    firstStep: "Choisissez votre niche et votre angle éditorial. Écrivez vos 3 premières éditions. Lancez sur Beehiiv (gratuit) et partagez sur LinkedIn dès aujourd'hui.",
+    snowballArticles: [
+      { title: "📠 Une newsletter sur les voyages improvisés", url: SNOWBALL_BASE + "une-newsletter-sur-les-voyages-improvises" },
+      { title: "⚔️ SEO — l'arme secrète pour trouver des idées de side business", url: SNOWBALL_BASE + "seo-larme-secrete-pour-trouver-des-" },
+    ],
+    weights: { time:{very_low:1,low:2,medium:4,high:5}, budget:{zero:5,low:5,medium:5,high:5}, risk:{low:5,medium:5,high:4}, tech:{beginner:4,intermediate:5,advanced:5}, goal:{small:3,medium:4,big:5}, style:{content:5,service:1,product:2,build:2}, speed:{fast:1,medium:2,slow:5}, expertise:{marketing:5,tech:3,commerce:3,creative:5,coaching:4}, passive:{passive:4,balanced:4,active:2} }
+  },
+  {
+    id: 'dropshipping', emoji: '📦', name: 'Dropshipping',
+    category: 'Side Business de Produit',
+    desc: "Vendre des produits physiques en ligne sans stock ni logistique. Vous gérez le marketing et le site, votre fournisseur expédie. Marché très concurrentiel, mais encore de nombreuses niches à exploiter.",
+    difficulty: 4, timeToRevenue: '4 à 12 semaines', revenueRange: '500 – 5.000€/mois', budgetMin: 200,
+    stack: ['Shopify', 'AliExpress', 'DSers', 'Minea', 'Meta Ads', 'Canva'],
+    firstStep: "Analysez 5 niches produits avec Minea. Identifiez un produit avec moins de 50 concurrents sur Amazon et une demande prouvée. Créez votre boutique test sur Shopify (14 jours gratuits).",
+    snowballArticles: [
+      { title: "💍 Une niche e-commerce réplicable qui fait 15 000 €/mois", url: SNOWBALL_BASE + "une-niche-e-commerce-replicable-qui" },
+      { title: "📹 L'opportunité e-commerce de la décennie ? (partie 1/2)", url: SNOWBALL_BASE + "lopportunite-e-commerce-de-la-decen" },
+    ],
+    weights: { time:{very_low:1,low:2,medium:4,high:5}, budget:{zero:1,low:3,medium:5,high:5}, risk:{low:1,medium:3,high:5}, tech:{beginner:2,intermediate:4,advanced:5}, goal:{small:2,medium:4,big:5}, style:{content:2,service:1,product:5,build:3}, speed:{fast:1,medium:3,slow:4}, expertise:{marketing:5,tech:3,commerce:5,creative:3,coaching:1}, passive:{passive:3,balanced:4,active:5} }
+  },
+  {
+    id: 'amazon', emoji: '🛒', name: 'Amazon FBA',
+    category: 'Side Business de Produit',
+    desc: "Créer votre propre marque de produits physiques et les vendre sur Amazon, qui gère la logistique, le stockage et le service client. Potentiel énorme — mais demande un investissement initial.",
+    difficulty: 4, timeToRevenue: '8 à 16 semaines', revenueRange: '1.000 – 20.000€/mois', budgetMin: 750,
+    stack: ['Amazon Seller Central', 'Helium 10', 'Alibaba', 'Canva', 'AMZscout'],
+    firstStep: "Analysez les ventes mensuelles de votre niche cible avec Helium 10 (version gratuite). Calculez vos marges avec le simulateur FBA d'Amazon avant de commander le moindre produit.",
+    snowballArticles: [
+      { title: "🧰 Dévoiler la stack des entrepreneurs à succès", url: SNOWBALL_BASE + "devoiler-la-stack-des-entrepreneurs" },
+      { title: "✅ Comment bien choisir son idée de side business ?", url: SNOWBALL_BASE + "comment-bien-choisir-son-idee-de-si" },
+    ],
+    weights: { time:{very_low:1,low:1,medium:3,high:5}, budget:{zero:1,low:1,medium:3,high:5}, risk:{low:1,medium:2,high:5}, tech:{beginner:2,intermediate:4,advanced:5}, goal:{small:1,medium:3,big:5}, style:{content:2,service:1,product:5,build:3}, speed:{fast:1,medium:2,slow:5}, expertise:{marketing:4,tech:3,commerce:5,creative:3,coaching:1}, passive:{passive:3,balanced:3,active:5} }
+  },
+  {
+    id: 'autoedition', emoji: '📖', name: 'Auto-édition (livre / ebook)',
+    category: 'Side Business de Produit',
+    desc: "Écrire et publier votre livre sur Amazon KDP ou en format numérique. Vous créez une fois, votre livre se vend 24h/24. Le modèle préféré des experts qui veulent asseoir leur autorité.",
+    difficulty: 3, timeToRevenue: '6 à 16 semaines', revenueRange: '200 – 3.000€/mois', budgetMin: 0,
+    stack: ['Amazon KDP', 'Canva', 'Scrivener', 'Notion', 'Gumroad', 'Atticus'],
+    firstStep: "Rédigez le titre et la table des matières de votre livre (10 chapitres). Partagez-la sur LinkedIn et demandez à votre réseau si ce livre leur manque. Les retours valideront votre idée.",
+    snowballArticles: [
+      { title: "📕 Auto-édition : toutes les bases avec un expert", url: SNOWBALL_BASE + "auto-edition-toutes-les-bases-avec-" },
+    ],
+    weights: { time:{very_low:2,low:3,medium:4,high:5}, budget:{zero:5,low:5,medium:5,high:5}, risk:{low:5,medium:5,high:3}, tech:{beginner:5,intermediate:5,advanced:5}, goal:{small:4,medium:3,big:2}, style:{content:5,service:1,product:3,build:2}, speed:{fast:1,medium:2,slow:5}, expertise:{marketing:3,tech:3,commerce:3,creative:5,coaching:5}, passive:{passive:5,balanced:4,active:2} }
+  },
+  {
+    id: 'affiliation', emoji: '🔗', name: 'Affiliation',
+    category: "Side Business d'Audience",
+    desc: "Recommander les produits ou services d'autres entreprises et toucher une commission sur chaque vente générée. Le modèle ultime pour les créateurs de contenu qui ont déjà une audience.",
+    difficulty: 3, timeToRevenue: '2 à 6 mois', revenueRange: '100 – 5.000€/mois', budgetMin: 0,
+    stack: ['WordPress', 'Ahrefs / Ubersuggest', 'Amazon Partenaires', 'Impact', 'ConvertKit'],
+    firstStep: "Identifiez les 5 outils et produits que vous recommandez déjà naturellement. Inscrivez-vous à leurs programmes d'affiliation cette semaine et intégrez vos liens dans vos contenus existants.",
+    snowballArticles: [
+      { title: "🎥 Affiliation YouTube : le meilleur side business pour débutants ? (1/2)", url: SNOWBALL_BASE + "affiliation-youtube-le-meilleur-sid" },
+      { title: "🎥 Affiliation YouTube : le meilleur side business pour débutants ? (2/2)", url: SNOWBALL_BASE + "affiliation-youtube-le-meilleur-sid-1" },
+      { title: "🔗 La vente de liens : le meilleur moyen de lancer un side business ?", url: SNOWBALL_BASE + "la-vente-de-liens-le-meilleur-moyen" },
+    ],
+    weights: { time:{very_low:2,low:3,medium:4,high:5}, budget:{zero:5,low:5,medium:5,high:5}, risk:{low:5,medium:5,high:4}, tech:{beginner:3,intermediate:5,advanced:5}, goal:{small:4,medium:3,big:3}, style:{content:5,service:1,product:2,build:2}, speed:{fast:1,medium:2,slow:5}, expertise:{marketing:5,tech:3,commerce:3,creative:5,coaching:3}, passive:{passive:5,balanced:4,active:2} }
+  },
+  {
+    id: 'niche_site', emoji: '🌐', name: 'Site de niche SEO',
+    category: "Side Business d'Audience",
+    desc: "Créer un site spécialisé sur une thématique précise, le positionner sur Google et monétiser avec l'affiliation, la publicité ou des leads. Le modèle le plus passif à long terme.",
+    difficulty: 4, timeToRevenue: '6 à 18 mois', revenueRange: '300 – 10.000€/mois', budgetMin: 50,
+    stack: ['WordPress', 'Ahrefs', 'Rankmath', 'Hostinger', 'Google Search Console', 'Ezoic'],
+    firstStep: "Recherchez 3 niches avec Ubersuggest (gratuit) : cherchez un volume de recherche mensuel entre 1.000 et 10.000, avec une concurrence faible (moins de 30 de difficulty score).",
+    snowballArticles: [
+      { title: "⚔️ SEO — l'arme secrète pour trouver des idées de side business (1/2)", url: SNOWBALL_BASE + "seo-larme-secrete-pour-trouver-des-" },
+      { title: "⚔️ SEO — l'arme secrète pour trouver des idées de side business (2/2)", url: SNOWBALL_BASE + "seo-larme-secrete-pour-trouver-des--1" },
+      { title: "🏠 Créer un guide local qui référence les locations bien-être", url: SNOWBALL_BASE + "creer-un-guide-local-qui-reference" },
+    ],
+    weights: { time:{very_low:1,low:2,medium:4,high:5}, budget:{zero:2,low:4,medium:5,high:5}, risk:{low:3,medium:5,high:5}, tech:{beginner:2,intermediate:4,advanced:5}, goal:{small:3,medium:4,big:5}, style:{content:5,service:1,product:2,build:3}, speed:{fast:1,medium:1,slow:5}, expertise:{marketing:5,tech:4,commerce:3,creative:4,coaching:3}, passive:{passive:5,balanced:3,active:2} }
+  },
+  {
+    id: 'mini_saas', emoji: '⚙️', name: 'Mini-SaaS / Outil digital',
+    category: 'Side Business de Produit',
+    desc: "Créer un petit outil web (générateur, calculateur, automatisation) avec un abonnement mensuel. Le modèle le plus scalable qui soit — vous construisez une fois, les revenus s'accumulent.",
+    difficulty: 5, timeToRevenue: '8 à 20 semaines', revenueRange: '500 – 50.000€/mois', budgetMin: 100,
+    stack: ['Cursor', 'Bolt.new', 'Claude Code', 'Vercel', 'Stripe', 'Lemon Squeezy'],
+    firstStep: "Identifiez une tâche répétitive que vous faites manuellement ou un problème récurrent dans votre métier. Décrivez l'outil en 5 phrases et construisez un prototype avec Bolt.new en 2h.",
+    snowballArticles: [
+      { title: "🏄 3 idées de side business pour surfer sur la vague Odoo", url: SNOWBALL_BASE + "3-idees-de-side-business-pour-surfe" },
+      { title: "🧰 Créer des mini-outils métiers avec l'IA (1/2)", url: SNOWBALL_BASE + "creer-des-mini-outils-metiers-avec-" },
+    ],
+    weights: { time:{very_low:1,low:2,medium:3,high:5}, budget:{zero:2,low:3,medium:5,high:5}, risk:{low:2,medium:3,high:5}, tech:{beginner:1,intermediate:3,advanced:5}, goal:{small:2,medium:3,big:5}, style:{content:1,service:2,product:3,build:5}, speed:{fast:1,medium:2,slow:5}, expertise:{marketing:3,tech:5,commerce:3,creative:3,coaching:3}, passive:{passive:5,balanced:4,active:2} }
+  },
+  {
+    id: 'vibe_coding', emoji: '🤖', name: 'Service mini-outils métiers (Vibe Coding)',
+    category: 'Side Business de Service + Produit',
+    desc: "Créer des petits outils web sur-mesure pour des professionnels niches (calculateurs, quizzes, simulateurs) grâce à Claude Code et Cursor. Le modèle émergent avec le meilleur rapport temps/revenus en 2025.",
+    difficulty: 3, timeToRevenue: '1 à 3 semaines', revenueRange: '390 – 4.000€/mois', budgetMin: 40,
+    stack: ['Cursor', 'Claude Code', 'Bolt.new', 'Vercel', 'Brevo', 'Stripe'],
+    firstStep: "Choisissez UNE niche métier (ostéopathes, coachs CrossFit, architectes...). Envoyez 15 DMs LinkedIn aujourd'hui en proposant de créer leur outil interactif à tarif beta (199€).",
+    snowballArticles: [
+      { title: "🧰 Créer des mini-outils métiers avec l'IA (1/2)", url: SNOWBALL_BASE + "creer-des-mini-outils-metiers-avec-" },
+      { title: "🤖 Lancer des Agents IA — Un expert vous dévoile tout", url: SNOWBALL_BASE + "lancer-des-agents-ia-un-expert-vous" },
+      { title: "🤖 Créer un agent IA pour le support administratif", url: SNOWBALL_BASE + "creer-un-agent-ia-pour-le-support-a" },
+    ],
+    weights: { time:{very_low:2,low:4,medium:5,high:5}, budget:{zero:3,low:5,medium:5,high:5}, risk:{low:4,medium:5,high:5}, tech:{beginner:2,intermediate:5,advanced:5}, goal:{small:4,medium:5,big:4}, style:{content:2,service:4,product:3,build:5}, speed:{fast:4,medium:5,slow:3}, expertise:{marketing:4,tech:5,commerce:3,creative:3,coaching:3}, passive:{passive:2,balanced:5,active:5} }
+  },
+  {
+    id: 'ppl', emoji: '🎯', name: 'Pay Per Lead (PPL)',
+    category: 'Side Business de Service',
+    desc: "Créer un site ou une page qui génère des contacts qualifiés pour des professionnels locaux (artisans, avocats, agents immobiliers) et être payé à chaque lead livré. Revenus rapides et prévisibles.",
+    difficulty: 3, timeToRevenue: '3 à 6 semaines', revenueRange: '300 – 3.000€/mois', budgetMin: 50,
+    stack: ['WordPress', 'Typeform', 'Google Ads', 'Ahrefs', 'Stripe', 'Calendly'],
+    firstStep: "Choisissez un métier local (plombier, avocat, photographe mariage). Créez une landing page simple avec un formulaire et testez 50€ de Google Ads sur un mot-clé local précis.",
+    snowballArticles: [
+      { title: "🏠 Créer un guide local qui référence les locations bien-être", url: SNOWBALL_BASE + "creer-un-guide-local-qui-reference" },
+      { title: "⚔️ SEO — l'arme secrète pour trouver des idées de side business", url: SNOWBALL_BASE + "seo-larme-secrete-pour-trouver-des-" },
+    ],
+    weights: { time:{very_low:2,low:4,medium:5,high:5}, budget:{zero:2,low:4,medium:5,high:5}, risk:{low:3,medium:5,high:5}, tech:{beginner:3,intermediate:5,advanced:5}, goal:{small:4,medium:5,big:4}, style:{content:3,service:5,product:2,build:3}, speed:{fast:3,medium:5,slow:3}, expertise:{marketing:5,tech:3,commerce:4,creative:3,coaching:3}, passive:{passive:3,balanced:5,active:4} }
+  },
+  {
+    id: 'etsy', emoji: '🎨', name: 'Boutique Etsy / Print on demand',
+    category: 'Side Business de Produit',
+    desc: "Vendre des créations numériques (templates, printables, designs) ou des produits imprimés à la demande sur Etsy. Aucun stock, aucune logistique — vous créez, Etsy vend.",
+    difficulty: 2, timeToRevenue: '4 à 12 semaines', revenueRange: '200 – 3.000€/mois', budgetMin: 0,
+    stack: ['Etsy', 'Canva', 'Printful / Printify', 'Erank', 'Midjourney'],
+    firstStep: "Analysez les best-sellers Etsy dans votre niche créative avec Erank (gratuit). Créez 5 produits numériques (templates Canva, planners, affiches) et ouvrez votre boutique cette semaine.",
+    snowballArticles: [
+      { title: "🤖📹 Trois idées de side business autour de la vidéo IA (1/3)", url: SNOWBALL_BASE + "trois-idees-de-side-business-autour" },
+      { title: "🧰 Dévoiler la stack des entrepreneurs à succès", url: SNOWBALL_BASE + "devoiler-la-stack-des-entrepreneurs" },
+    ],
+    weights: { time:{very_low:3,low:4,medium:5,high:5}, budget:{zero:5,low:5,medium:5,high:5}, risk:{low:5,medium:5,high:3}, tech:{beginner:4,intermediate:5,advanced:5}, goal:{small:5,medium:3,big:2}, style:{content:4,service:1,product:5,build:2}, speed:{fast:2,medium:4,slow:4}, expertise:{marketing:3,tech:2,commerce:3,creative:5,coaching:2}, passive:{passive:4,balanced:4,active:3} }
+  },
+];
+
+// ─── Patch : ajoute la dimension `acquisition` aux 13 modèles ─────────────
+// direct_sales   = vente directe & prospection (DM, calls)
+// paid_ads       = publicité payante (Meta, Google, YouTube Ads)
+// written_content= contenu écrit (LinkedIn, newsletter, blog)
+// video_content  = contenu vidéo (YouTube, TikTok, Reels)
+// seo_longform   = SEO & articles longs référencés
+// word_of_mouth  = bouche-à-oreille, partenariats, réseau
+const acquisitionWeights = {
+  freelance:     { direct_sales:5, paid_ads:2, written_content:4, video_content:3, seo_longform:3, word_of_mouth:5 },
+  coaching:      { direct_sales:5, paid_ads:3, written_content:4, video_content:4, seo_longform:3, word_of_mouth:5 },
+  formation:     { direct_sales:3, paid_ads:5, written_content:5, video_content:5, seo_longform:4, word_of_mouth:3 },
+  newsletter:    { direct_sales:1, paid_ads:3, written_content:5, video_content:2, seo_longform:4, word_of_mouth:2 },
+  dropshipping:  { direct_sales:1, paid_ads:5, written_content:2, video_content:3, seo_longform:2, word_of_mouth:1 },
+  amazon:        { direct_sales:1, paid_ads:4, written_content:2, video_content:2, seo_longform:3, word_of_mouth:1 },
+  autoedition:   { direct_sales:2, paid_ads:4, written_content:5, video_content:3, seo_longform:4, word_of_mouth:3 },
+  affiliation:   { direct_sales:1, paid_ads:3, written_content:5, video_content:5, seo_longform:5, word_of_mouth:2 },
+  niche_site:    { direct_sales:1, paid_ads:2, written_content:3, video_content:1, seo_longform:5, word_of_mouth:1 },
+  mini_saas:     { direct_sales:3, paid_ads:5, written_content:4, video_content:4, seo_longform:4, word_of_mouth:3 },
+  vibe_coding:   { direct_sales:5, paid_ads:3, written_content:4, video_content:3, seo_longform:3, word_of_mouth:5 },
+  ppl:           { direct_sales:3, paid_ads:5, written_content:3, video_content:2, seo_longform:4, word_of_mouth:3 },
+  etsy:          { direct_sales:1, paid_ads:4, written_content:2, video_content:3, seo_longform:3, word_of_mouth:2 },
+};
+businesses.forEach(b => { b.weights.acquisition = acquisitionWeights[b.id] || {}; });
+
+// ═══════════════════════════════════════════════════════════
+// QUIZ ENGINE
+// ═══════════════════════════════════════════════════════════
+let answers = {};
+let currentQ = 0;
+let userInfo = { firstname: '', email: '' };
+
+function startQuiz() {
+  track('quiz_start');
+  document.getElementById('hero').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  renderQuestion(0);
+}
+
+function renderQuestion(index) {
+  currentQ = index;
+  const q = questions[index];
+  const pct = Math.round(((index) / questions.length) * 100) + 11;
+  document.getElementById('progress-fill').style.width = Math.min(pct, 100) + '%';
+  document.getElementById('progress-count').textContent = (index + 1) + ' / ' + questions.length;
+
+  const isOptionSelected = (o) => {
+    const a = answers[q.id];
+    if (q.multi) return Array.isArray(a) && a.includes(o.value);
+    return a === o.value;
+  };
+
+  const html = `
+    <div class="question-card">
+      <div class="q-number">Question ${q.number}${q.multi ? ' · choix multiples' : ''}</div>
+      <div class="q-text">${q.text}</div>
+      <div class="q-hint">${q.hint}</div>
+      <div class="options${q.multi ? ' options-multi' : ''}" id="options-${q.id}">
+        ${q.options.map(o => `
+          <button class="option ${isOptionSelected(o) ? 'selected' : ''}"
+            onclick="selectOption('${q.id}', '${o.value}', this)">
+            <div class="option-icon">${o.icon}</div>
+            <div class="option-body">
+              <div class="option-title">${o.title}</div>
+              <div class="option-desc">${o.desc}</div>
+            </div>
+            <div class="option-check"></div>
+          </button>
+        `).join('')}
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-prev" onclick="${index === 0 ? 'backToHero()' : 'prevQuestion()'}">
+          ← ${index === 0 ? "Retour à l'accueil" : 'Précédent'}
+        </button>
+        <button class="btn-next" id="btn-next"
+          ${isAnswered(q) ? '' : 'disabled'}
+          onclick="nextQuestion()">
+          ${index === questions.length - 1 ? 'Voir mes résultats →' : 'Suivant →'}
+        </button>
+      </div>
+    </div>`;
+  document.getElementById('question-container').innerHTML = html;
+}
+
+function selectOption(qId, value, el) {
+  const q = questions.find(x => x.id === qId);
+  if (q && q.multi) {
+    // multi-select : toggle la valeur dans le tableau
+    if (!Array.isArray(answers[qId])) answers[qId] = [];
+    const idx = answers[qId].indexOf(value);
+    if (idx >= 0) {
+      answers[qId].splice(idx, 1);
+      el.classList.remove('selected');
+    } else {
+      answers[qId].push(value);
+      el.classList.add('selected');
+    }
+    document.getElementById('btn-next').disabled = answers[qId].length === 0;
+    track('question_answered', {question: qId, value, multi: true, count: answers[qId].length});
+  } else {
+    // single-select : comportement classique
+    answers[qId] = value;
+    document.querySelectorAll(`#options-${qId} .option`).forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('btn-next').disabled = false;
+    track('question_answered', {question: qId, value});
+  }
+}
+
+function prevQuestion() {
+  if (currentQ > 0) renderQuestion(currentQ - 1);
+}
+
+function backToHero() {
+  track('back_to_hero', {from_question: currentQ + 1});
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('hero').classList.remove('hidden');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// Helper : vérifie si une question a reçu une réponse valide (single ou multi)
+function isAnswered(q) {
+  const a = answers[q.id];
+  if (q.multi) return Array.isArray(a) && a.length > 0;
+  return a !== undefined && a !== null && a !== '';
+}
+
+function nextQuestion() {
+  if (currentQ < questions.length - 1) {
+    renderQuestion(currentQ + 1);
+  } else {
+    showGate();
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// EMAIL GATE
+// ═══════════════════════════════════════════════════════════
+function showGate() {
+  track('gate_shown');
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('gate').classList.remove('hidden');
+}
+
+async function submitEmail(e) {
+  e.preventDefault();
+  const firstname = document.getElementById('gate-firstname').value.trim();
+  const lastname  = document.getElementById('gate-lastname').value.trim();
+  const email     = document.getElementById('gate-email').value.trim();
+  const situation = document.getElementById('gate-situation').value;
+  const consent   = document.getElementById('gate-consent').checked;
+
+  if (!firstname || !lastname || !email || !situation || !consent) return;
+
+  userInfo = { firstname, lastname, email, situation };
+  const btn = document.getElementById('gate-btn');
+  const errorBox = document.getElementById('gate-error');
+  errorBox.classList.remove('show');
+  btn.disabled = true;
+  btn.textContent = 'Envoi en cours...';
+
+  // Top 3 calculé maintenant pour pousser dans Brevo (utile pour segmentation + automations)
+  const top3 = computeScores().slice(0, 3);
+
+  const payload = {
+    firstname,
+    lastname,
+    email,
+    situation,                              // code : seeking_idea / validating / ...
+    situation_label: situationLabels[situation] || situation,
+    profile: answers,                        // toutes les réponses du quiz
+    top_businesses: top3.map(b => ({
+      id: b.id, name: b.name, pct: b.pct
+    })),
+    submitted_at: new Date().toISOString(),
+  };
+
+  track('email_submitted', {
+    email_domain: email.split('@')[1],
+    situation,
+    top1: top3[0]?.id,
+  });
+
+  // POST vers l'endpoint serverless (Netlify Function → Brevo)
+  // Si l'endpoint n'est pas accessible (dev local), on laisse passer pour ne pas bloquer l'UX
+  try {
+    const res = await fetch(SUBSCRIBE_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      const t = await res.text().catch(() => '');
+      console.warn('[subscribe] HTTP', res.status, t);
+      // En prod on pourrait afficher une erreur ; en dev on laisse passer pour UX
+    } else {
+      console.log('[subscribe] OK');
+    }
+  } catch (err) {
+    console.warn('[subscribe] network error (dev/local OK, prod : vérifier endpoint)', err);
+  }
+
+  setTimeout(() => {
+    document.getElementById('gate').classList.add('hidden');
+    showLoading();
+  }, 400);
+}
+
+function skipGate() {
+  track('gate_skipped');
+  document.getElementById('gate').classList.add('hidden');
+  showLoading();
+}
+
+// ═══════════════════════════════════════════════════════════
+// SCORING
+// ═══════════════════════════════════════════════════════════
+function computeScores() {
+  const dims = ['time','budget','risk','tech','goal','style','speed','expertise','passive','acquisition'];
+  return businesses.map(b => {
+    let score = 0, max = 0;
+    dims.forEach(d => {
+      const ans = answers[d];
+      const w = b.weights[d];
+      if (!w || ans === undefined) return;
+      if (Array.isArray(ans)) {
+        // multi-select : prend le max parmi les valeurs cochées (+ petit bonus si plusieurs matchent bien)
+        const vals = ans.map(v => w[v]).filter(x => x !== undefined);
+        if (vals.length === 0) return;
+        const best = Math.max(...vals);
+        const avg  = vals.reduce((s,x) => s+x, 0) / vals.length;
+        // 80% sur le meilleur match + 20% sur la moyenne — valorise un domaine très pertinent
+        // tout en récompensant légèrement la cohérence globale
+        score += (best * 0.8) + (avg * 0.2);
+        max += 5;
+      } else if (w[ans] !== undefined) {
+        score += w[ans];
+        max += 5;
+      }
+    });
+    // Pénalité budget : si budget insuffisant par rapport à budgetMin, réduit le score
+    const budgetMap = {zero:0, low:500, medium:2000, high:5000};
+    if (b.budgetMin && budgetMap[answers.budget] !== undefined && budgetMap[answers.budget] < b.budgetMin) {
+      score *= 0.85;
+    }
+    return { ...b, score, pct: Math.round((score / max) * 100) };
+  }).sort((a, b) => b.score - a.score);
+}
+
+function showLoading() {
+  document.getElementById('loading').classList.remove('hidden');
+  const steps = [
+    '⚙️ Calcul de ton score sur 10 dimensions',
+    '🔎 Matching avec 13 modèles de Side Business',
+    '📊 Sélection de vos 3 meilleures opportunités',
+    '📚 Sélection de ressources Snowball Makers'
+  ];
+  let i = 0;
+  const el = document.getElementById('loading-steps');
+  const t = setInterval(() => {
+    i = (i + 1) % steps.length;
+    el.textContent = steps[i];
+  }, 600);
+  setTimeout(() => { clearInterval(t); showResults(); }, 2400);
+}
+
+// ═══════════════════════════════════════════════════════════
+// WHY — justifications personnalisées par modèle
+// ═══════════════════════════════════════════════════════════
+// Labels lisibles pour construire des phrases naturelles
+const L = {
+  time: { very_low:"moins de 5h/semaine", low:"5 à 10h/semaine", medium:"10 à 20h/semaine", high:"plus de 20h/semaine" },
+  budget: { zero:"0 €", low:"jusqu'à 500 €", medium:"500 à 2 000 €", high:"plus de 2 000 €" },
+  risk: { low:"très prudent", medium:"modéré", high:"fonceur" },
+  tech: { beginner:"débutant", intermediate:"intermédiaire", advanced:"avancé" },
+  goal: { small:"un complément (200-800 €/mois)", medium:"remplacer partiellement ton salaire", big:"construire un vrai business (5 000 €+/mois)" },
+  style: { content:"créer du contenu et partager", service:"rendre service à des clients", product:"vendre des produits", build:"construire des outils et systèmes" },
+  speed: { fast:"sous 1 mois", medium:"1 à 3 mois", slow:"6 mois ou plus" },
+  expertise: { marketing:"Marketing/Com", tech:"Tech/IA", commerce:"Commerce/Vente", creative:"Création", coaching:"Coaching/Formation" },
+  passive: { passive:"liberté maximale / revenus passifs", balanced:"équilibre actif/passif", active:"revenus rapides, tu travailles maintenant" },
+  acquisition: { direct_sales:"vente directe & prospection", paid_ads:"publicité payante", written_content:"contenu écrit", video_content:"contenu vidéo", seo_longform:"SEO & long-form", word_of_mouth:"bouche-à-oreille & réseau" },
+};
+
+// Teste un match sur une dimension ; retourne une phrase ou null
+function matchReason(business, answers, dim) {
+  const w = business.weights[dim];
+  const a = answers[dim];
+  if (!w || a === undefined) return null;
+
+  if (Array.isArray(a)) {
+    // multi-select : garde uniquement les valeurs sélectionnées qui matchent bien (>=4)
+    const good = a.filter(v => (w[v] ?? 0) >= 4);
+    if (good.length === 0) return null;
+    const labels = good.map(v => L[dim][v]).filter(Boolean);
+    if (labels.length === 0) return null;
+    return { dim, score: Math.max(...good.map(v => w[v])), labels };
+  }
+  if ((w[a] ?? 0) >= 4) {
+    return { dim, score: w[a], value: a, label: L[dim][a] };
+  }
+  return null;
+}
+
+// Construit le paragraphe "Pourquoi c'est fait pour toi" (3-4 raisons fortes)
+function buildWhyReasons(business, answers) {
+  const dims = ['time','budget','tech','style','expertise','acquisition','speed','goal','passive','risk'];
+  const matches = dims.map(d => matchReason(business, answers, d)).filter(Boolean);
+  // Tri par score décroissant, on garde les 4 meilleures
+  matches.sort((a, b) => b.score - a.score);
+  const top = matches.slice(0, 4);
+
+  const phrases = top.map(m => {
+    const dim = m.dim;
+    if (Array.isArray(m.labels)) {
+      // multi-select
+      if (dim === 'expertise') {
+        return `🧠 Exploite directement ton expertise en <strong>${m.labels.join(', ')}</strong>.`;
+      }
+      if (dim === 'acquisition') {
+        return `📣 Parfaitement aligné avec ton style d'acquisition (<strong>${m.labels.join(', ')}</strong>).`;
+      }
+      return `<strong>${m.labels.join(', ')}</strong>`;
+    }
+    // single
+    switch (dim) {
+      case 'time':     return `⏱️ Compatible avec ta disponibilité (<strong>${m.label}</strong>).`;
+      case 'budget':   return `💰 Ton budget (<strong>${m.label}</strong>) est suffisant pour démarrer.`;
+      case 'tech':     return `🔧 Adapté à ton niveau technique <strong>${m.label}</strong>.`;
+      case 'style':    return `🎨 Correspond à ton envie de <strong>${m.label}</strong>.`;
+      case 'speed':    return `⚡ Ta volonté de toucher tes premiers euros <strong>${m.label}</strong> est cohérente avec ce modèle.`;
+      case 'goal':     return `🎯 Répond à ton objectif : <strong>${m.label}</strong>.`;
+      case 'passive':  return `🏖️ Aligné avec ta priorité "<strong>${m.label}</strong>".`;
+      case 'risk':     return `⚖️ Cohérent avec ton profil de risque (<strong>${m.label}</strong>).`;
+      default:         return null;
+    }
+  }).filter(Boolean);
+
+  return phrases;
+}
+
+// ═══════════════════════════════════════════════════════════
+// RESULTS
+// ═══════════════════════════════════════════════════════════
+function showResults() {
+  document.getElementById('loading').classList.add('hidden');
+  const scored = computeScores();
+  const top3 = scored.slice(0, 3);
+  track('results_shown', {top1: top3[0]?.id, top2: top3[1]?.id, top3: top3[2]?.id});
+
+  // salute
+  if (userInfo.firstname) {
+    const s = document.getElementById('user-salute');
+    s.textContent = '👋 Salut ' + userInfo.firstname + ' !';
+    s.classList.remove('hidden');
+  }
+
+  // tip
+  const tips = {
+    very_low: "⏱️ Avec moins de 5h/semaine, <strong>privilégiez les modèles passifs</strong> : affiliation, formation en ligne, ebook. Évitez les modèles qui demandent une présence constante.",
+    low: "💡 Avec 5 à 10h/semaine, <strong>la régularité est votre super-pouvoir</strong>. Choisissez un seul modèle et soyez consistant plutôt que de vous disperser.",
+    medium: "🔥 10 à 20h/semaine, c'est idéal pour <strong>bâtir quelque chose de solide</strong>. Vous avez assez de temps pour créer ET acquérir vos premiers clients.",
+    high: "🚀 Plus de 20h/semaine — vous pouvez <strong>aller très vite</strong>. Considérez les modèles qui demandent un fort investissement initial mais génèrent des revenus importants.",
+  };
+  const tip = tips[answers.time] || '';
+  document.getElementById('tip-container').innerHTML = tip ? `<div class="tip-box">${tip}</div>` : '';
+
+  const rankLabels = ['🥇 Match Parfait', '🥈 Très bon match', '🥉 Bon match'];
+  const rankClasses = ['rank-1', 'rank-2', 'rank-3'];
+  const cardClasses = ['top', '', ''];
+  const matchClasses = ['high', 'high', 'med'];
+
+  const html = top3.map((b, i) => {
+    const reasons = buildWhyReasons(b, answers);
+    const whyIntroByRank = [
+      `Voici pourquoi <strong>${b.name}</strong> est ton match n°1 :`,
+      `Ce modèle est également très aligné avec ton profil :`,
+      `Cette option complète bien ton top 3 :`,
+    ];
+    return `
+    <div class="result-card ${cardClasses[i]}">
+      <div class="result-rank">
+        <div class="rank-badge ${rankClasses[i]}">${rankLabels[i]}</div>
+        <div class="match-score">Compatibilité : <span class="match-pct ${matchClasses[i]}">${b.pct}%</span></div>
+      </div>
+      <div class="result-title-row">
+        <div class="result-emoji">${b.emoji}</div>
+        <div>
+          <div class="result-name">${b.name}</div>
+          <div class="result-category">${b.category}</div>
+        </div>
+      </div>
+      <p class="result-desc">${b.desc}</p>
+      ${reasons.length ? `
+      <div class="why-box">
+        <div class="why-label">🤔 Pourquoi c'est fait pour toi</div>
+        <div class="why-intro">${whyIntroByRank[i] || whyIntroByRank[2]}</div>
+        <ul class="why-list">
+          ${reasons.map(r => `<li>${r}</li>`).join('')}
+        </ul>
+      </div>` : ''}
+      <div class="result-meta">
+        <div class="meta-item">
+          <div class="meta-label">Difficulté</div>
+          <div class="meta-value">
+            <div class="difficulty-stars">
+              ${[1,2,3,4,5].map(n => `<div class="star ${n <= b.difficulty ? 'filled' : 'empty'}"></div>`).join('')}
+            </div>
+          </div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Premiers revenus</div>
+          <div class="meta-value" style="font-size:12px;">${b.timeToRevenue}</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Potentiel</div>
+          <div class="meta-value" style="font-size:12px;">${b.revenueRange}</div>
+        </div>
+      </div>
+      <div class="result-stack">
+        <div class="stack-label">Stack recommandée</div>
+        <div class="stack-pills">${b.stack.map(s => `<span class="pill">${s}</span>`).join('')}</div>
+      </div>
+      <div class="first-step-box">
+        <div class="first-step-label">⚡ Premier pas à faire maintenant</div>
+        <div class="first-step-text">${b.firstStep}</div>
+      </div>
+      ${b.snowballArticles && b.snowballArticles.length ? `
+      <div class="snowball-box">
+        <div class="snowball-label">❄️ À lire sur Snowball Makers</div>
+        <div class="snowball-list">
+          ${b.snowballArticles.map(a => `<a class="snowball-link" href="${a.url}" target="_blank" rel="noopener" onclick="track('snowball_link_click',{article:'${a.url}'})">${a.title}</a>`).join('')}
+        </div>
+      </div>
+      ` : ''}
+    </div>
+  `;
+  }).join('');
+
+  document.getElementById('results-list').innerHTML = html;
+
+  // Share URLs
+  const top1Name = top3[0]?.name || 'Side Business';
+  const shareText = encodeURIComponent(`Mon Top 1 Side Business est : ${top1Name} 🚀 Teste ton profil avec le Side Business Matcher :`);
+  const shareUrl = encodeURIComponent(window.location.href);
+  document.getElementById('share-linkedin').href = `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`;
+  document.getElementById('share-x').href = `https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`;
+
+  document.getElementById('results').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ═══════════════════════════════════════════════════════════
+// SHARE + PDF
+// ═══════════════════════════════════════════════════════════
+function copyLink(btn) {
+  navigator.clipboard.writeText(window.location.href).then(() => {
+    const old = btn.textContent;
+    btn.textContent = '✓ Lien copié';
+    btn.classList.add('success');
+    setTimeout(() => { btn.textContent = old; btn.classList.remove('success'); }, 2000);
+    track('link_copied');
+  });
+}
+
+// Personnalise le titre de la page d'intro PDF selon le prénom
+function personalizePdfIntro() {
+  const el = document.getElementById('pdf-intro-title');
+  if (!el) return;
+  const name = (userInfo && userInfo.firstname) ? userInfo.firstname : '';
+  el.textContent = name
+    ? `${name}, avant de passer au rapport…`
+    : 'Avant de passer au rapport…';
+}
+
+// Ajoute une image (canvas) au PDF avec gestion multi-pages A4.
+// Options :
+//   isFirst  — si vrai, n'ajoute pas de page avant (démarre sur page 1)
+//   fitOne   — force l'image à tenir sur une seule page A4 (scale down si besoin)
+function addCanvasToPdf(pdf, canvas, { isFirst = false, fitOne = false } = {}) {
+  const pageW = pdf.internal.pageSize.getWidth();
+  const pageH = pdf.internal.pageSize.getHeight();
+  const imgData = canvas.toDataURL('image/jpeg', 0.92);
+  if (!isFirst) pdf.addPage();
+
+  if (fitOne) {
+    // Scale pour tenir sur une seule page A4 tout en préservant le ratio.
+    const ratio = canvas.width / canvas.height;
+    const pageRatio = pageW / pageH;
+    let w, h;
+    if (ratio > pageRatio) { w = pageW; h = pageW / ratio; }
+    else                   { h = pageH; w = pageH * ratio; }
+    const x = (pageW - w) / 2;
+    const y = (pageH - h) / 2;
+    pdf.addImage(imgData, 'JPEG', x, y, w, h);
+    return;
+  }
+
+  const imgW = pageW;
+  const imgH = (canvas.height * imgW) / canvas.width;
+  let heightLeft = imgH;
+  let position = 0;
+  pdf.addImage(imgData, 'JPEG', 0, position, imgW, imgH);
+  heightLeft -= pageH;
+  while (heightLeft > 0) {
+    position = heightLeft - imgH;
+    pdf.addPage();
+    pdf.addImage(imgData, 'JPEG', 0, position, imgW, imgH);
+    heightLeft -= pageH;
+  }
+}
+
+async function exportPDF() {
+  track('pdf_exported');
+  const resultsNode = document.getElementById('results-capture');
+  const introNode   = document.getElementById('pdf-intro');
+  const btns = document.querySelectorAll('.actions button, .actions a');
+  btns.forEach(b => b.style.pointerEvents = 'none');
+
+  try {
+    personalizePdfIntro();
+
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF('p', 'mm', 'a4');
+
+    // 1) PAGE INTRO — forcée sur une seule page A4 (fitOne)
+    const introCanvas = await html2canvas(introNode, {
+      backgroundColor: '#FED272', scale: 2, useCORS: true,
+      windowWidth: 900,
+    });
+    addCanvasToPdf(pdf, introCanvas, { isFirst: true, fitOne: true });
+
+    // 2) PAGES RÉSULTATS — multi-pages si besoin
+    const resultsCanvas = await html2canvas(resultsNode, {
+      backgroundColor: '#FED272', scale: 2, useCORS: true,
+    });
+    addCanvasToPdf(pdf, resultsCanvas, { isFirst: false, fitOne: false });
+
+    const filename = userInfo.firstname
+      ? `rapport-side-business-${userInfo.firstname.toLowerCase().replace(/\s+/g,'-')}.pdf`
+      : 'rapport-side-business.pdf';
+    pdf.save(filename);
+  } catch (e) {
+    alert('Impossible de générer le PDF. Essayez un autre navigateur (Chrome ou Firefox).');
+    console.error(e);
+  } finally {
+    btns.forEach(b => b.style.pointerEvents = '');
+  }
+}
+
+function restart() {
+  answers = {};
+  currentQ = 0;
+  userInfo = { firstname: '', email: '' };
+  document.getElementById('results').classList.add('hidden');
+  document.getElementById('hero').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  track('restart');
+}
+</script>
+</body>
+</html>
